@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Prove each serialized digest byte packs its four base-four WOTS+C digits",
+  "claim": "For every pinned 128-bit digest and every byte position, the serialized little-endian byte equals the sum of its four two-bit Winternitz digits weighted by 1, 4, 16, and 64.",
+  "novelty": "This is the inverse (packing) direction of byte-backed digit decoding: it reconstructs the exact serialized byte from the four digit values, giving a round-trip reference for direct byte-backed encoders. Verified against the credited bundle wots-digit-from-little-endian-byte (bundle_hash 2d15c5d8cfec88f338681d6b17c5d939eb36318c5034e28d8fc8f11f53240b49) as prior art; the packing identity itself is not stated there.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/artifacts/wots-digit-from-little-endian-byte.json",
+      "relationship": "Credited decoding direction: each digit is recovered from one serialized byte. This submission proves the inverse packing identity."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean#L52",
+      "relationship": "The theorem directly uses this pinned definition as its reference implementation."
+    }
+  ],
+  "research_direction": "Conformance for direct byte-backed encoding of lean hash-based signature digits.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean#L52",
+        "relationship": "The theorem directly uses this pinned definition as its reference implementation.",
+        "title": "leanVM digest serialization and Winternitz digit extraction",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "priority_evidence": "Pinned upstream source predates this proof."
+      }
+    ],
+    "discovery_basis": "PREP DRAFT - reviewed the pinned implementation and the credited decoding bundle before constructing the specialized inverse theorem. Alex to confirm novelty against the live frontier before any submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-byte-from-four-digits.json",
+    "reproduce": "Run the official hosted six-checker preflight for WireWinternitzBytes.byte_from_four_digits. Checked with Lean 4.36.0 using the pinned byte conversion and digit definitions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x39cB9a429e036f26Dd57EBE36452021381c495bE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof drafted with AI assistance, prepared for Alex Lamson (AlexLamson) as submitting author. Wallet is the author's public payout address."
+  },
+  "limitations": "PREP DRAFT: covers the pinned 128-bit digest format with 64 two-bit digits. Jury novelty and anti-splitting review still required; wallet is a placeholder."
+}
